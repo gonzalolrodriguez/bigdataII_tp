@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NVIDIA RTX Spark N1X: El superchip ARM definitivo de 3nm para Windows AI PCs. 1 Petaflop de IA local, GPU Blackwell de 6.144 núcleos CUDA y 128 GB de memoria unificada.">
+    <title>NVIDIA RTX Spark N1X - El Superchip de IA y Computación Acelerada</title>
+    <!-- Google Fonts: Russo One & Chakra Petch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <!-- FontAwesome for some standard interface icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-obsidian">
+    
+    <!-- Canvas background for Liquid Glass effect -->
+    <canvas id="liquid-glass-canvas"></canvas>
+    
+    <!-- Hotjar Heatmap Overlay Canvas (Hidden by default) -->
+    <canvas id="hotjar-heatmap-canvas" class="pointer-events-none"></canvas>
+    <div id="hotjar-indicator" class="hidden">
+        <i class="fa-solid fa-fire animate-pulse"></i> SIMULACIÓN DE HOTJAR: MODO MAPA DE CALOR ACTIVO
+    </div>
+
+    <!-- Floating Navbar -->
+    <header class="navbar-floating">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" id="nav-logo-link">
+                <!-- NVIDIA Green accent logo placeholder/style -->
+                <span class="logo-nv">NVIDIA.</span><span class="logo-product">RTX SPARK <span class="text-green font-russo">N1X</span></span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active" id="nav-link-home"><i class="fa-solid fa-house"></i> Inicio</a>
+                <a href="#features" class="nav-link" id="nav-link-features"><i class="fa-solid fa-microchip"></i> Características</a>
+                <a href="#benchmarks" class="nav-link" id="nav-link-benchmarks"><i class="fa-solid fa-chart-line"></i> Rendimiento</a>
+                <a href="#webinar" class="nav-link" id="nav-link-webinar"><i class="fa-solid fa-circle-play"></i> Inbound Event</a>
+                <a href="#preorder" class="nav-link" id="nav-link-preorder"><i class="fa-solid fa-laptop"></i> Pre-reservas</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="toggle-dashboard-btn" class="btn-dashboard-toggle" title="Ver Dashboard de Marketing de la Campaña">
+                    <i class="fa-solid fa-chart-pie"></i> 
+                    <span>Dashboard de Campaña</span>
+                </button>
+            </div>
+        </div>
+        <!-- Reading/scroll progress indicator bar -->
+        <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- Hero Section (TOFU - Attraction) -->
+        <section id="home" class="hero-section scroll-section">
+            <div class="container hero-grid">
+                <div class="hero-text scroll-reveal">
+                    <span class="badge-premium"><i class="fa-solid fa-wand-magic-sparkles"></i> PRIMER SUPERCHIP ARM DE 3nm PARA WINDOWS</span>
+                    <h1 class="hero-title">
+                        EL MAÑANA ES <span class="gradient-text">LOCAL.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        NVIDIA RTX Spark N1X redefine la computación portátil. Integra una CPU Grace de 20 núcleos y una GPU Blackwell con 6.144 núcleos CUDA, ofreciendo <strong>1 Petaflop</strong> de rendimiento en Inteligencia Artificial local. Ejecuta agentes complejos de 120B parámetros con absoluta privacidad y máxima eficiencia energética.
+                    </p>
+                    
+                    <!-- Feature Quick Stats -->
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-num">1.0</span>
+                            <span class="stat-label">Petaflop IA Local</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num">6.1K</span>
+                            <span class="stat-label">CUDA Cores Blackwell</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num">128<sub>GB</sub></span>
+                            <span class="stat-label">LPDDR5X Unificada</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-ctas">
+                        <a href="#webinar" class="btn-primary" id="hero-btn-webinar">
+                            <i class="fa-solid fa-ticket"></i> Inscribirse a Webinar Gratuito
+                        </a>
+                        <a href="#preorder" class="btn-secondary" id="hero-btn-preorder">
+                            <i class="fa-solid fa-cart-shopping"></i> Pre-ordenar desde $2.900 USD
+                        </a>
+                    </div>
+                    
+                    <div class="hero-meta-note">
+                        <i class="fa-solid fa-shield-halved"></i> Privacidad de Grado Servidor: Ejecuta LLMs y análisis de datos 100% offline.
+                    </div>
+                </div>
+
+                <div class="hero-visual scroll-reveal delay-200">
+                    <div class="chip-showcase-container">
+                        <div class="liquid-orb-glow"></div>
+                        <img src="assets/rtx_spark_n1x.png" alt="Superchip NVIDIA RTX Spark N1X" class="chip-image img-premium" id="n1x-chip-visual">
+                        <div class="floating-specs-label label-tr">
+                            <i class="fa-solid fa-microchip"></i> CPU Grace 20-Cores
+                        </div>
+                        <div class="floating-specs-label label-bl">
+                            <i class="fa-solid fa-bolt"></i> Litografía TSMC 3nm
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#features" class="scroll-down-indicator" id="scroll-down-btn" aria-label="Ir a características">
+                <span>Explorar Características</span>
+                <i class="fa-solid fa-chevron-down bounce"></i>
+            </a>
+        </section>
+
+        <!-- Features Section (Bento Grid Showcase) -->
+        <section id="features" class="features-section scroll-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2 class="section-title">INGENIERÍA EXTREMA A TU ALCANCE</h2>
+                    <p class="section-desc">Arquitectura disruptiva de silicio unificado que fusiona el ecosistema Grace-Blackwell en portátiles de nivel profesional.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Feature 1: CPU Grace (Medium card) -->
+                    <div class="bento-card col-span-2 scroll-reveal">
+                        <div class="bento-icon-box"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="bento-card-title">CPU Grace de 20 Núcleos</h3>
+                        <p class="bento-card-text">Diseñada bajo la eficiente arquitectura ARM. Gestiona flujos multitarea pesados distribuyendo cargas de trabajo dinámicamente. Ejecuta compilaciones masivas de código sin calentamiento ni pérdida de autonomía.</p>
+                        <div class="bento-card-bg-glow glow-green"></div>
+                    </div>
+
+                    <!-- Feature 2: Blackwell CUDA Cores (Large card) -->
+                    <div class="bento-card col-span-2 scroll-reveal delay-100">
+                        <div class="bento-icon-box"><i class="fa-solid fa-microchip"></i></div>
+                        <h3 class="bento-card-title">GPU Blackwell: 6.144 Núcleos CUDA</h3>
+                        <p class="bento-card-text">Un salto de rendimiento sin precedentes en gráficos y renderizado acelerado por hardware. Perfecta para modelado 3D complejo, simulaciones físicas en tiempo real y soporte para Ray Tracing completo.</p>
+                        <div class="bento-card-bg-glow glow-blue"></div>
+                    </div>
+
+                    <!-- Feature 3: Unified Memory (Small card) -->
+                    <div class="bento-card scroll-reveal">
+                        <div class="bento-icon-box"><i class="fa-solid fa-memory"></i></div>
+                        <h3 class="bento-card-title">Hasta 128 GB LPDDR5X</h3>
+                        <p class="bento-card-text">Memoria unificada de ultra-bajo consumo y ancho de banda masivo. Permite compartir datos de forma instantánea entre la CPU y la GPU sin cuellos de botella.</p>
+                        <div class="bento-card-bg-glow glow-purple"></div>
+                    </div>
+
+                    <!-- Feature 4: 120B Model execution (Large card spanning columns & height) -->
+                    <div class="bento-card col-span-3 scroll-reveal delay-200">
+                        <div class="bento-card-flex-row">
+                            <div class="bento-flex-text">
+                                <div class="bento-icon-box"><i class="fa-solid fa-robot"></i></div>
+                                <h3 class="bento-card-title">Inteligencia Artificial 100% Local</h3>
+                                <p class="bento-card-text">Alcanza un rendimiento sin precedentes de **1 Petaflop**. Suficiente potencia para ejecutar localmente modelos de lenguaje (LLM) de hasta **120.000 millones de parámetros** y agentes autónomos de IA. Ideal para corporaciones que buscan confidencialidad absoluta de sus datos empresariales, eliminando costos y latencias en servidores en la nube.</p>
+                            </div>
+                            <div class="bento-flex-visual">
+                                <div class="ia-model-simulator">
+                                    <div class="simulation-nodes" id="ai-nodes">
+                                        <!-- Animated nodes inside JS -->
+                                    </div>
+                                    <div class="simulation-rate">1,024 t/s</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bento-card-bg-glow glow-green"></div>
+                    </div>
+
+                    <!-- Feature 5: Gaming & Video Rendering (Medium card) -->
+                    <div class="bento-card col-span-2 scroll-reveal">
+                        <div class="bento-icon-box"><i class="fa-solid fa-clapperboard"></i></div>
+                        <h3 class="bento-card-title">Edición 12K y Gaming AAA a 1440p</h3>
+                        <p class="bento-card-text">Renderiza flujos de video multicámara en formato RAW de 12K en tiempo real sin proxies. Además, disfruta de juegos triple A de última generación a resolución 1440p con trazado de rayos completo superando los 100 FPS estables con DLSS 4.5.</p>
+                        <div class="bento-card-bg-glow glow-orange"></div>
+                    </div>
+
+                    <!-- Feature 6: TSMC 3nm (Small card) -->
+                    <div class="bento-card scroll-reveal delay-100">
+                        <div class="bento-icon-box"><i class="fa-solid fa-leaf"></i></div>
+                        <h3 class="bento-card-title">Litografía TSMC de 3nm</h3>
+                        <p class="bento-card-text">La tecnología de fabricación de silicios más avanzada del planeta. Rendimiento extremo con un consumo eléctrico un 45% menor que la competencia x86.</p>
+                        <div class="bento-card-bg-glow glow-green"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benchmark Section (Interactive Performance Tool) -->
+        <section id="benchmarks" class="benchmarks-section scroll-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2 class="section-title">EL PERSUASOR DE RENDIMIENTO</h2>
+                    <p class="section-desc">Benchmarks empíricos. Compara las capacidades extremas del RTX Spark N1X contra los mejores procesadores portátiles del mercado.</p>
+                </div>
+
+                <div class="benchmark-wrapper card-glass scroll-reveal">
+                    <div class="benchmark-selectors">
+                        <button class="benchmark-tab active" data-benchmark="ai" id="btn-bench-ai">
+                            <i class="fa-solid fa-network-wired"></i> Inteligencia Artificial (LLM)
+                        </button>
+                        <button class="benchmark-tab" data-benchmark="video" id="btn-bench-video">
+                            <i class="fa-solid fa-photo-film"></i> Edición & Render 12K
+                        </button>
+                        <button class="benchmark-tab" data-benchmark="gaming" id="btn-bench-gaming">
+                            <i class="fa-solid fa-gamepad"></i> Gaming AAA (1440p RT)
+                        </button>
+                    </div>
+
+                    <div class="benchmark-content">
+                        <div class="benchmark-chart" id="benchmark-chart-container">
+                            <!-- Dynamically generated chart content in JS -->
+                        </div>
+                        
+                        <div class="benchmark-specs-summary card-glass-dark">
+                            <h4 class="specs-summary-title" id="benchmark-use-case-title">Inferencia de Modelos LLM Locales (Llama-3 70B)</h4>
+                            <p class="specs-summary-text" id="benchmark-use-case-desc">La métrica de velocidad de generación indica la cantidad de tokens por segundo que procesa el chip de forma local y privada. Mayor velocidad proporciona una experiencia de chat con IA más fluida e interactiva.</p>
+                            <div class="specs-detail-tag">
+                                <span class="badge-tag green"><i class="fa-solid fa-circle-check"></i> NVIDIA Spark N1X lidera por 148%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Webinar Lead Magnet Section (MOFU - Consideration) -->
+        <section id="webinar" class="webinar-section scroll-section">
+            <div class="container webinar-grid">
+                <div class="webinar-info scroll-reveal">
+                    <span class="badge-premium accent-color"><i class="fa-solid fa-graduation-cap"></i> ESTRATEGIA INBOUND (70% MIX)</span>
+                    <h2 class="section-title text-left">WEBINAR EXCLUSIVO:<br>EL PODER DEL SILICIO LOCAL</h2>
+                    <p class="section-desc text-left">Asiste a la demostración práctica en vivo en colaboración con ingenieros de <strong>Adobe</strong> y <strong>Blackmagic Design</strong>. Aprenderás a configurar flujos de trabajo profesionales y optimizar tu ecosistema local.</p>
+                    
+                    <div class="webinar-details-list">
+                        <div class="webinar-detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                            <div class="detail-text">
+                                <strong>Fecha del evento</strong>
+                                <span>24 de Octubre de 2026 - 19:00 (GMT-3)</span>
+                            </div>
+                        </div>
+                        <div class="webinar-detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <div class="detail-text">
+                                <strong>Presentadores Expertos</strong>
+                                <span>Sarah Miller (NVIDIA Deep Learning) & David Vance (Adobe Premiere Pro)</span>
+                            </div>
+                        </div>
+                        <div class="webinar-detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                            <div class="detail-text">
+                                <strong>Contenido Práctico</strong>
+                                <span>Ajuste fino de LLMs privados de 120B en local + Render 12K acelerado sin proxies.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lead-magnet-benefits">
+                        <i class="fa-solid fa-gift text-green"></i>
+                        <span><strong>Regalo exclusivo:</strong> Al registrarte, recibirás un ebook técnico sobre configuración de entornos CUDA para Windows ARM.</span>
+                    </div>
+                </div>
+
+                <div class="webinar-form-container scroll-reveal delay-200">
+                    <div class="card-glass form-card">
+                        <h3 class="form-title"><i class="fa-solid fa-id-card"></i> Reserva tu Plaza Digital</h3>
+                        <p class="form-subtitle">El registro es gratuito. Recibirás tu enlace de acceso y material de preparación en tu correo electrónico.</p>
+                        
+                        <form id="lead-webinar-form" class="webinar-form">
+                            <div class="form-group">
+                                <label for="form-name"><i class="fa-solid fa-user"></i> Nombre Completo</label>
+                                <input type="text" id="form-name" placeholder="Ej. Carlos Rodríguez" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="form-email"><i class="fa-solid fa-envelope"></i> Correo Electrónico Profesional</label>
+                                <input type="email" id="form-email" placeholder="carlos@tuempresa.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="form-profile"><i class="fa-solid fa-briefcase"></i> Perfil Profesional Principal</label>
+                                <select id="form-profile" required>
+                                    <option value="" disabled selected>Selecciona tu especialidad...</option>
+                                    <option value="creator">Diseñador 3D / Creador de Contenido</option>
+                                    <option value="developer">Desarrollador de Inteligencia Artificial / Data Scientist</option>
+                                    <option value="gamer">Gamer entusiasta de Hardware Premium</option>
+                                    <option value="other">Otro Perfil Profesional / IT Manager</option>
+                                </select>
+                            </div>
+
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="form-terms" required checked>
+                                <label for="form-terms">Acepto recibir material educativo de NVIDIA y notificaciones del webinar.</label>
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full" id="form-submit-btn">
+                                <i class="fa-solid fa-paper-plane"></i> Inscribirse a Masterclass y Recibir Ebook
+                            </button>
+                        </form>
+                        
+                        <!-- Success message after submission -->
+                        <div id="form-success" class="hidden-success-state card-glass-dark">
+                            <i class="fa-solid fa-circle-check text-green success-large-icon"></i>
+                            <h4>¡Registro Completado Exitosamente!</h4>
+                            <p>Hemos enviado las credenciales y el enlace al webinar al correo proporcionado.</p>
+                            <p class="text-green text-sm mt-2"><i class="fa-solid fa-chart-line"></i> +1 Lead Cualificado generado en el Dashboard de Marketing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Pre-Order Section (BOFU - Conversion) -->
+        <section id="preorder" class="preorder-section scroll-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <span class="badge-premium"><i class="fa-solid fa-cart-shopping"></i> ESTRATEGIA OUTBOUND Y CONVERSIÓN (30% MIX)</span>
+                    <h2 class="section-title">PRE-RESERVA TU PORTÁTIL SOCIA CON EL N1X</h2>
+                    <p class="section-desc">Objetivo de conversión del 4% en reservas directas de socios OEM. Elige tu plataforma definitiva de desarrollo, edición y juego.</p>
+                </div>
+
+                <div class="partner-grid">
+                    <!-- Partner 1: ASUS -->
+                    <div class="partner-card card-glass scroll-reveal">
+                        <div class="partner-badge">ASUS ROG</div>
+                        <div class="partner-visual-placeholder align-center justify-center">
+                            <i class="fa-solid fa-laptop-code text-green style-huge-icon"></i>
+                            <div class="laptop-name-text">Zephyrus N1X Edition</div>
+                        </div>
+                        <div class="partner-info">
+                            <h3 class="partner-title">ROG Zephyrus G16 N1X</h3>
+                            <p class="partner-desc">Pantalla OLED de 240Hz, refrigeración por cámara de vapor extrema de 3 ventiladores y chasis CNC de titanio pulido.</p>
+                            <ul class="partner-specs-list">
+                                <li><i class="fa-solid fa-microchip"></i> RTX Spark N1X Superchip</li>
+                                <li><i class="fa-solid fa-memory"></i> 128 GB LPDDR5X</li>
+                                <li><i class="fa-solid fa-database"></i> 4 TB SSD NVMe PCIe 5.0</li>
+                            </ul>
+                            <div class="partner-footer">
+                                <div class="partner-price">$3.100 <span class="usd-text">USD</span></div>
+                                <button class="btn-preorder-action btn-primary-compact" data-partner="ASUS" data-price="3100">
+                                    Pre-ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner 2: Dell Alienware -->
+                    <div class="partner-card card-glass scroll-reveal delay-100">
+                        <div class="partner-badge">DELL ALIENWARE</div>
+                        <div class="partner-visual-placeholder align-center justify-center">
+                            <i class="fa-solid fa-gamepad text-green style-huge-icon"></i>
+                            <div class="laptop-name-text">Alienware x16 N1X</div>
+                        </div>
+                        <div class="partner-info">
+                            <h3 class="partner-title">Alienware x16 R3 N1X</h3>
+                            <p class="partner-desc">Diseñado para gaming AAA extremo y renderizado 3D pesado. Teclado mecánico Cherry MX e iluminación perimetral.</p>
+                            <ul class="partner-specs-list">
+                                <li><i class="fa-solid fa-microchip"></i> RTX Spark N1X Superchip</li>
+                                <li><i class="fa-solid fa-memory"></i> 128 GB LPDDR5X</li>
+                                <li><i class="fa-solid fa-database"></i> 2 TB SSD NVMe PCIe 5.0</li>
+                            </ul>
+                            <div class="partner-footer">
+                                <div class="partner-price">$3.350 <span class="usd-text">USD</span></div>
+                                <button class="btn-preorder-action btn-primary-compact" data-partner="Dell" data-price="3350">
+                                    Pre-ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner 3: Lenovo Yoga -->
+                    <div class="partner-card card-glass scroll-reveal delay-200">
+                        <div class="partner-badge">LENOVO YOGA</div>
+                        <div class="partner-visual-placeholder align-center justify-center">
+                            <i class="fa-solid fa-brain text-green style-huge-icon"></i>
+                            <div class="laptop-name-text">Yoga Pro 9i N1X</div>
+                        </div>
+                        <div class="partner-info">
+                            <h3 class="partner-title">Yoga Pro 9i N1X Edition</h3>
+                            <p class="partner-desc">Ideal para desarrolladores de Inteligencia Artificial. Pantalla táctil MiniLED 3.2K con color calibrado de fábrica.</p>
+                            <ul class="partner-specs-list">
+                                <li><i class="fa-solid fa-microchip"></i> RTX Spark N1X Superchip</li>
+                                <li><i class="fa-solid fa-memory"></i> 96 GB LPDDR5X</li>
+                                <li><i class="fa-solid fa-database"></i> 2 TB SSD NVMe PCIe 5.0</li>
+                            </ul>
+                            <div class="partner-footer">
+                                <div class="partner-price">$2.900 <span class="usd-text">USD</span></div>
+                                <button class="btn-preorder-action btn-primary-compact" data-partner="Lenovo" data-price="2900">
+                                    Pre-ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner 4: HP Omen -->
+                    <div class="partner-card card-glass scroll-reveal delay-300">
+                        <div class="partner-badge">HP OMEN</div>
+                        <div class="partner-visual-placeholder align-center justify-center">
+                            <i class="fa-solid fa-photo-film text-green style-huge-icon"></i>
+                            <div class="laptop-name-text">Omen Transcend 16</div>
+                        </div>
+                        <div class="partner-info">
+                            <h3 class="partner-title">Omen Transcend 16 N1X</h3>
+                            <p class="partner-desc">Chasis ultra-delgado de aleación de magnesio y aluminio, optimizado para creadores de contenido móvil.</p>
+                            <ul class="partner-specs-list">
+                                <li><i class="fa-solid fa-microchip"></i> RTX Spark N1X Superchip</li>
+                                <li><i class="fa-solid fa-memory"></i> 64 GB LPDDR5X</li>
+                                <li><i class="fa-solid fa-database"></i> 2 TB SSD NVMe PCIe 5.0</li>
+                            </ul>
+                            <div class="partner-footer">
+                                <div class="partner-price">$2.990 <span class="usd-text">USD</span></div>
+                                <button class="btn-preorder-action btn-primary-compact" data-partner="HP" data-price="2990">
+                                    Pre-ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>NVIDIA.</h3>
+                <p>Líder mundial en Inteligencia Artificial y Computación Acelerada.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="NVIDIA en Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="NVIDIA en YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="NVIDIA en GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="NVIDIA en LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Ecosistema NVIDIA</h4>
+                <a href="#">Arquitectura Blackwell</a>
+                <a href="#">Ecosistema CUDA</a>
+                <a href="#">TensorRT & IA Local</a>
+                <a href="#">Deep Learning Institute</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Partners OEM</h4>
+                <a href="#">ASUS ROG</a>
+                <a href="#">Dell Alienware</a>
+                <a href="#">Lenovo Yoga</a>
+                <a href="#">HP Omen</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Analítica y Simulación</h4>
+                <a href="#toggle-dashboard-btn" id="open-dashboard-footer"><i class="fa-solid fa-chart-line text-green"></i> Abrir Panel de Métricas</a>
+                <a href="#" id="trigger-hotjar-footer"><i class="fa-solid fa-fire text-orange"></i> Simulación Hotjar Heatmap</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 NVIDIA Corporation. Todos los derechos reservados. Trabajo Integrador - Big Data II. Diseñado bajo especificaciones académicas premium.</p>
+        </div>
+    </footer>
+
+    <!-- Overlay MODAL for Pre-order confirmation (BOFU) -->
+    <div id="preorder-modal" class="modal-overlay hidden">
+        <div class="card-glass modal-box">
+            <button id="close-modal-btn" class="close-modal-x"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <i class="fa-solid fa-circle-check text-green modal-icon"></i>
+                <h3 id="modal-partner-title">Pre-reserva Confirmada</h3>
+            </div>
+            <div class="modal-body">
+                <p>Has iniciado la pre-reserva del equipo portátil configurado con el procesador **NVIDIA RTX Spark N1X**.</p>
+                <div class="preorder-receipt card-glass-dark">
+                    <div><strong>Modelo:</strong> <span id="receipt-laptop-model">ASUS ROG Zephyrus G16</span></div>
+                    <div><strong>Procesador:</strong> <span>NVIDIA RTX Spark N1X (ARM 3nm)</span></div>
+                    <div><strong>Memoria:</strong> <span id="receipt-laptop-mem">128 GB Unified</span></div>
+                    <div><strong>Precio Estimado:</strong> <span id="receipt-laptop-price">$3.100 USD</span></div>
+                    <div><strong>Estado:</strong> <span class="badge-status-preorder">Prioritario (Pre-order)</span></div>
+                </div>
+                <p class="text-sm mt-3 text-muted">Te redirigiremos en unos instantes a la plataforma del socio fabricante para completar el método de pago privado.</p>
+                <div class="flex gap-2 mt-4 justify-end">
+                    <button id="modal-ok-btn" class="btn-primary w-full">Excelente, Cerrar Ventana</button>
+                </div>
+                <div class="text-green text-sm mt-3 text-center"><i class="fa-solid fa-chart-line"></i> +1 Pre-order/Conversión exitosa en el Dashboard de Marketing</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING MARKETING CAMPAIGN DASHBOARD PANEL -->
+    <section id="marketing-dashboard" class="dashboard-panel hidden">
+        
+        <div class="dashboard-header">
+            <div class="dashboard-header-title">
+                <i class="fa-solid fa-circle-nodes text-green"></i>
+                <div>
+                    <h3>Panel de Control de Campaña</h3>
+                    <span class="subtitle">NVIDIA RTX Spark N1X — Big Data II</span>
+                </div>
+            </div>
+            <button id="close-dashboard-btn" class="btn-close-dashboard"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <nav class="dashboard-tabs">
+            <button class="dash-tab-btn active" data-tab="tab-kpi" id="tab-btn-kpi">
+                <i class="fa-solid fa-gauge-high"></i> KPIs en Vivo
+            </button>
+            <button class="dash-tab-btn" data-tab="tab-funnel" id="tab-btn-funnel">
+                <i class="fa-solid fa-filter"></i> Embudo (Funnel)
+            </button>
+            <button class="dash-tab-btn" data-tab="tab-cjm" id="tab-btn-cjm">
+                <i class="fa-solid fa-route"></i> Journeys Map
+            </button>
+            <button class="dash-tab-btn" data-tab="tab-hotjar" id="tab-btn-hotjar">
+                <i class="fa-solid fa-fire"></i> Hotjar Sim
+            </button>
+        </nav>
+
+        <!-- Dashboard Body Content -->
+        <div class="dashboard-body">
+            
+            <!-- Tab 1: LIVE KPIs -->
+            <div id="tab-kpi" class="dash-tab-content active">
+                <div class="dash-alert">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Interactúa con la landing page (rellena el formulario o simula una pre-orden) para ver cómo cambian las métricas en tiempo real.</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Visitas Totales (Sesiones)</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-visitas">2,500</span>
+                            <span class="kpi-growth text-green"><i class="fa-solid fa-arrow-trend-up"></i> +4.2%</span>
+                        </div>
+                        <span class="kpi-footer-text">Tráfico global de la landing</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Leads Cualificados (Webinar)</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-leads">92</span>
+                            <span id="kpi-leads-growth" class="kpi-growth text-green"><i class="fa-solid fa-arrow-trend-up"></i> +1.1%</span>
+                        </div>
+                        <span class="kpi-footer-text">Objetivo de campaña: 15,000</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Pre-Orders Realizadas</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-preorders">3</span>
+                            <span id="kpi-preorders-growth" class="kpi-growth text-green"><i class="fa-solid fa-arrow-trend-up"></i> Estables</span>
+                        </div>
+                        <span class="kpi-footer-text">Meta final: 600 reservas (4%)</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Tasa de Conversión BOFU</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-conversion">3.26%</span>
+                            <span id="kpi-conversion-status" class="kpi-status-indicator orange">A optimizar</span>
+                        </div>
+                        <span class="kpi-footer-text">Meta de reservas: 4.00%</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Costo por Lead (CPL) Promedio</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-cpl">$8.15 <span class="usd-sm">USD</span></span>
+                            <span class="kpi-growth text-green"><i class="fa-solid fa-arrow-trend-down"></i> -2.4%</span>
+                        </div>
+                        <span class="kpi-footer-text">Presupuesto invertido: $750.00</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Costo por Adquisición (CPA)</span>
+                        <div class="kpi-value-container">
+                            <span class="kpi-value" id="kpi-cpa">$250.00 <span class="usd-sm">USD</span></span>
+                            <span class="kpi-growth text-green"><i class="fa-solid fa-arrow-trend-down"></i> Mejorando</span>
+                        </div>
+                        <span class="kpi-footer-text">Inversión publicitaria total</span>
+                    </div>
+
+                    <div class="kpi-card col-span-2">
+                        <span class="kpi-label">Retorno Inversión Publicitaria (ROAS) / ROI</span>
+                        <div class="kpi-value-container align-center">
+                            <span class="kpi-value" id="kpi-roas">11.6x</span>
+                            <div class="kpi-roi-bar-container">
+                                <div class="kpi-roi-bar-fill" id="kpi-roas-bar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <span class="kpi-footer-text">Ingreso estimado de reservas: $8.700.00 USD</span>
+                    </div>
+                </div>
+
+                <div class="kpi-source-table card-glass-dark">
+                    <h4 class="table-title"><i class="fa-solid fa-globe"></i> Dimensiones: Fuentes de Tráfico (Google Analytics)</h4>
+                    <table class="traffic-table">
+                        <thead>
+                            <tr>
+                                <th>Fuente de Tráfico</th>
+                                <th>Visitas</th>
+                                <th>Leads</th>
+                                <th>Rebote</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fa-brands fa-instagram text-pink"></i> Meta Ads (Instagram Reels)</td>
+                                <td>1.150</td>
+                                <td id="tbl-leads-meta">38</td>
+                                <td>42%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-brands fa-google text-blue"></i> Google Search (SEO Orgánico)</td>
+                                <td>680</td>
+                                <td id="tbl-leads-seo">34</td>
+                                <td>24%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-brands fa-google text-yellow"></i> Google Display Ads (Retargeting)</td>
+                                <td>450</td>
+                                <td id="tbl-leads-display">12</td>
+                                <td>51%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-envelope text-green"></i> Email Newsletter (Inbound)</td>
+                                <td>220</td>
+                                <td id="tbl-leads-email">8</td>
+                                <td>18%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: DYNAMIC CONVERSION FUNNEL -->
+            <div id="tab-funnel" class="dash-tab-content">
+                <div class="funnel-container">
+                    <!-- Funnel Layer 1: TOFU -->
+                    <div class="funnel-layer l-tofu">
+                        <div class="funnel-label">
+                            <strong>1. Atracción (TOFU - 30% Outbound / 70% Inbound)</strong>
+                            <span>Tráfico y behavioral targeting en Meta & Google Ads.</span>
+                        </div>
+                        <div class="funnel-stat">
+                            <span id="funnel-val-tofu">2.500 visitas</span>
+                            <span class="funnel-percent">100%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Funnel Layer 2: MOFU -->
+                    <div class="funnel-layer l-mofu">
+                        <div class="funnel-label">
+                            <strong>2. Consideración (MOFU - Inbound Lead Magnet)</strong>
+                            <span>Registros al webinar exclusivo de Adobe & Blackmagic.</span>
+                        </div>
+                        <div class="funnel-stat">
+                            <span id="funnel-val-mofu">92 leads</span>
+                            <span class="funnel-percent" id="funnel-pct-mofu">3.68%</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Layer 3: BOFU -->
+                    <div class="funnel-layer l-bofu">
+                        <div class="funnel-label">
+                            <strong>3. Conversión (BOFU - Pre-orders OEM)</strong>
+                            <span>Pre-reservas prioritarias de portátiles de partners.</span>
+                        </div>
+                        <div class="funnel-stat">
+                            <span id="funnel-val-bofu">3 pre-orders</span>
+                            <span class="funnel-percent" id="funnel-pct-bofu">3.26%</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Layer 4: LOYALTY -->
+                    <div class="funnel-layer l-loyalty">
+                        <div class="funnel-label">
+                            <strong>4. Fidelización (Postcompra / Loyalty)</strong>
+                            <span>Onboarding, tutoriales CUDA y soporte premium local.</span>
+                        </div>
+                        <div class="funnel-stat">
+                            <span>100% Satisfechos</span>
+                            <span class="funnel-percent">Soporte Premium</span>
+                        </div>
+                    </div>
+
+                    <!-- Funnel Layer 5: ADVOCACY -->
+                    <div class="funnel-layer l-advocacy">
+                        <div class="funnel-label">
+                            <strong>5. Recomendación / Evangelización (Advocacy)</strong>
+                            <span>Publicación de benchmarks y UGC en GitHub y foros.</span>
+                        </div>
+                        <div class="funnel-stat">
+                            <span>Boca en boca</span>
+                            <span class="funnel-percent">Embajadores</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="funnel-analysis card-glass-dark mt-4">
+                    <h4>Análisis Técnico del Embudo</h4>
+                    <p class="text-sm">El embudo simula la transición del consumidor. Los leads se capturan en el webinar (**MOFU**), mientras que la compra final o pre-reserva de $2.900+ USD se produce en la fase **BOFU**. Puedes ver que el cuello de botella actual se encuentra en la transición de MOFU a BOFU, el cual se busca solventar mediante campañas de **Lead Nurturing** automatizadas por correo electrónico.</p>
+                </div>
+            </div>
+
+            <!-- Tab 3: CUSTOMER JOURNEY MAPS -->
+            <div id="tab-cjm" class="dash-tab-content">
+                <div class="cjm-toggle-container">
+                    <button class="cjm-persona-btn active" id="btn-persona-carlos">
+                        <i class="fa-solid fa-palette text-pink"></i> Carlos (Outbound - Diseñador 3D)
+                    </button>
+                    <button class="cjm-persona-btn" id="btn-persona-elena">
+                        <i class="fa-solid fa-code text-blue"></i> Elena (Inbound - Desarrolladora IA)
+                    </button>
+                </div>
+
+                <!-- Carlos Journey (Outbound Ads) -->
+                <div id="cjm-carlos-content" class="cjm-content active">
+                    <div class="cjm-intro-card card-glass-dark">
+                        <div class="flex gap-3 align-center mb-2">
+                            <i class="fa-solid fa-circle-user style-huge-icon text-pink"></i>
+                            <div>
+                                <strong>Carlos (34 años) - Diseñador 3D Freelance</strong>
+                                <p class="text-xs text-muted">Atracción vía: Outbound (Meta Ads - Instagram Reels)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm"><em>"Mi equipo actual tarda horas en renderizar y limita mis entregas. Necesito potencia móvil extrema, pero $2.900 dólares es una inversión muy alta."</em></p>
+                    </div>
+
+                    <div class="cjm-timeline">
+                        <div class="cjm-step">
+                            <div class="cjm-step-number pink">1</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Descubrimiento</span>
+                                <p class="step-text">Ve un anuncio corto en Instagram Reels renderizando 12K en tiempo real.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-mobile-screen"></i> Meta Ads Video</span>
+                                <span class="step-feeling text-pink"><i class="fa-solid fa-face-smile"></i> Intriga y Curiosidad</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number pink">2</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Consideración</span>
+                                <p class="step-text">Hace clic en el anuncio, visita la landing page y se registra en el webinar interactivo para comprobar el rendimiento real en Premiere Pro.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-file-invoice"></i> Landing Page Form</span>
+                                <span class="step-feeling text-pink"><i class="fa-solid fa-face-lightbulb"></i> Interés Evaluativo</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number pink">3</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Decisión (Conversión)</span>
+                                <p class="step-text">Asiste al webinar en vivo. Días después recibe un correo de nutrición con acceso prioritario a la preventa y realiza la pre-reserva.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-envelope-open-text"></i> Email Nurturing + Partner Store</span>
+                                <span class="step-feeling text-green"><i class="fa-solid fa-face-grin-stars"></i> Seguridad y Convicción</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number pink">4</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Fidelización</span>
+                                <p class="step-text">Recibe su portátil ASUS. NVIDIA le envía correos de bienvenida con tutoriales optimizados para exprimir CUDA.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-circle-question"></i> Email de Onboarding</span>
+                                <span class="step-feeling text-green"><i class="fa-solid fa-face-smile-beam"></i> Alta Satisfacción</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elena Journey (Inbound SEO) -->
+                <div id="cjm-elena-content" class="cjm-content">
+                    <div class="cjm-intro-card card-glass-dark">
+                        <div class="flex gap-3 align-center mb-2">
+                            <i class="fa-solid fa-circle-user style-huge-icon text-blue"></i>
+                            <div>
+                                <strong>Elena (29 años) - Desarrolladora de Inteligencia Artificial</strong>
+                                <p class="text-xs text-muted">Atracción vía: Inbound (Búsqueda Orgánica - Google SEO)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm"><em>"Quiero entrenar y testear LLMs de manera local y 100% privada para evitar los costos y la falta de privacidad de las APIs en la nube. Busco arquitectura ARM optimizada."</em></p>
+                    </div>
+
+                    <div class="cjm-timeline">
+                        <div class="cjm-step">
+                            <div class="cjm-step-number blue">1</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Descubrimiento</span>
+                                <p class="step-text">Busca en Google "Mejor procesador para correr modelos LLM locales" y llega orgánicamente al blog técnico de benchmarks de NVIDIA.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-magnifying-glass"></i> Google Search / Blog Técnico</span>
+                                <span class="step-feeling text-blue"><i class="fa-solid fa-face-rolling-eyes"></i> Curiosidad Analítica</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number blue">2</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Consideración</span>
+                                <p class="step-text">Analiza las especificaciones de memoria unificada de 128 GB del N1X y se suscribe al newsletter técnico.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-circle-info"></i> Ficha de Specs / Newsletter</span>
+                                <span class="step-feeling text-blue"><i class="fa-solid fa-face-thinking"></i> Evaluación Racional</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number blue">3</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Decisión (Conversión)</span>
+                                <p class="step-text">Es impactada en otros blogs tecnológicos por un anuncio de display (Retargeting) recordando la pre-reserva de Lenovo Yoga Pro N1X. Compra.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-rectangle-ad"></i> Retargeting Display Ads</span>
+                                <span class="step-feeling text-green"><i class="fa-solid fa-face-laugh-beam"></i> Decisión Resuelta</span>
+                            </div>
+                        </div>
+
+                        <div class="cjm-step">
+                            <div class="cjm-step-number blue">4</div>
+                            <div class="cjm-step-detail">
+                                <span class="step-title">Recomendación (Evangelización)</span>
+                                <p class="step-text">Publica benchmarks locales del chip corriendo Llama-3 en su GitHub y foros de IA, convirtiéndose en promotora de la marca.</p>
+                                <span class="step-touchpoint"><i class="fa-solid fa-share-nodes"></i> Comunidades / GitHub</span>
+                                <span class="step-feeling text-green"><i class="fa-solid fa-face-grin-hearts"></i> Orgullo Profesional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: HOTJAR HEATMAP SIMULATOR -->
+            <div id="tab-hotjar" class="dash-tab-content">
+                <div class="dash-alert hotjar-alert">
+                    <i class="fa-solid fa-fire text-orange"></i>
+                    <span><strong>Simulador de Comportamiento Cualitativo (Hotjar)</strong></span>
+                </div>
+                <p class="text-sm mb-3">Hotjar complementa a Google Analytics registrando el comportamiento visual de los usuarios. Utiliza el siguiente botón para activar una superposición que simula mapas de calor dinámicos (zonas rojas: máxima interacción; zonas azules: menor interacción).</p>
+                
+                <div class="hotjar-controls card-glass-dark">
+                    <div class="flex-column gap-2">
+                        <button id="btn-toggle-heatmap" class="btn-hotjar-trigger">
+                            <i class="fa-solid fa-power-off"></i> Activar Mapa de Calor en la Web
+                        </button>
+                        <button id="btn-clear-heatmap" class="btn-hotjar-clear mt-2">
+                            <i class="fa-solid fa-trash-can"></i> Limpiar Registro de Clicks
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hotjar-stats-summary mt-3 text-sm">
+                    <h4>Datos Registrados en esta Sesión:</h4>
+                    <ul class="hotjar-list">
+                        <li><i class="fa-solid fa-computer-mouse"></i> Total de Clicks: <strong id="hotjar-click-count">0</strong></li>
+                        <li><i class="fa-solid fa-arrows-up-down"></i> Altura de Scroll Máxima: <strong id="hotjar-scroll-pct">0%</strong></li>
+                        <li><i class="fa-solid fa-circle text-red"></i> Hotspot detectado: <strong id="hotjar-hotspot-zone">Ninguno aún</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Floating Dashboard Minimized Launcher (Shows when panel is closed) -->
+    <button id="minimized-dashboard-launcher" class="dashboard-launcher-floating" title="Abrir Panel de Marketing">
+        <i class="fa-solid fa-chart-line"></i>
+        <span class="badge-pulsing" id="leads-notification-badge">92</span>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
